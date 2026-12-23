@@ -4,10 +4,11 @@ import sys
 from pathlib import Path
 
 from phisheye.checks.links import check_links
+from phisheye.checks.sender import check_sender
 from phisheye.parser import parse_email
 
 # Every check takes a ParsedEmail and returns a list of Findings.
-CHECKS = [check_links]
+CHECKS = [check_links, check_sender]
 
 
 def main() -> int:

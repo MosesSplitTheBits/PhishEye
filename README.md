@@ -1,0 +1,48 @@
+# PhishEye
+
+PhishEye reads an email file, looks for signs of phishing and lists what it found.
+
+## Run it
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements-dev.txt
+python scan.py samples/phishing.txt
+python -m pytest
+```
+
+## Risk scoring
+
+> Planned design. The scoring code isn't written yet.
+
+Each sign adds points, and stronger signs add more.
+
+| Sign | Points |
+|---|---|
+| Link text hides the real site | 35 |
+| Sender imitates a known brand | 35 |
+| Dangerous attachment | 35 |
+| Link goes to an IP address | 25 |
+| Pressure or requests for secrets | 15 |
+| Uncommon domain ending | 10 |
+
+The points are added up. Each sign counts once, and the total stops at 100.
+
+| Score | Verdict |
+|---|---|
+| 0 to 24 | Low risk |
+| 25 to 59 | Suspicious |
+| 60 to 100 | Likely phishing |
+
+**Why one weak sign never decides alone:** honest emails can show one too. A newsletter
+with an `.xyz` link gets 10 points and stays low risk. An email that hides an IP address
+behind a PayPal link gets 35 + 25 = 60, which is likely phishing.
+
+## Known limits
+
+The sender check compares whole words with a short list of brands, so it can be wrong:
+
+- **Joined words get through:** `paypalsecurity.com` is one word, so it doesn't match `paypal`.
+- **Misspellings get through:** `paypall.com` isn't caught. Only `1` for `l` and `0` for `o` are.
+- **Honest senders can be flagged:** for example, a shop called "Apple Repair Center".

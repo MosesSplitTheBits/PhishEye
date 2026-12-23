@@ -40,3 +40,13 @@ def test_link_in_both_html_and_plain_text_is_kept_once():
 def test_unknown_character_set_does_not_crash():
     email = parse_email(b"Subject: Hi\nContent-Type: text/plain; charset=made-up\n\nHello there")
     assert "Hello there" in email.body
+
+
+def test_body_includes_both_plain_text_and_html():
+    email = parse_email(
+        b"Subject: Hi\nContent-Type: multipart/alternative; boundary=XX\n\n"
+        b"--XX\nContent-Type: text/plain\n\nMonthly newsletter\n"
+        b"--XX\nContent-Type: text/html\n\n<p>Confirm your password</p>\n--XX--\n"
+    )
+    assert "Monthly newsletter" in email.body
+    assert "Confirm your password" in email.body

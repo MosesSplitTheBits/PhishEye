@@ -7,6 +7,7 @@ from bs4 import BeautifulSoup
 
 from phisheye.models import Link, ParsedEmail
 
+#Pattern to find address in the plain-text part of email
 URL_PATTERN = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 
 
@@ -31,7 +32,7 @@ def parse_email(raw: bytes) -> ParsedEmail:
     return ParsedEmail(
         sender=str(message.get("From", "")),
         subject=str(message.get("Subject", "")),
-        body=plain_text or html.get_text(),
+        body=(plain_text + "\n" + html.get_text()).strip(),
         links=links,
     )
 
