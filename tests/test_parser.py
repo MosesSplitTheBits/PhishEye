@@ -1,0 +1,42 @@
+from pathlib import Path
+
+from phisheye.models import Link
+from phisheye.parser import parse_email
+
+SAMPLES = Path(__file__).parent.parent / "samples"
+
+
+def test_html_links_keep_both_the_url_and_the_visible_text():
+    email = parse_email((SAMPLES / "phishing.txt").read_bytes())
+    assert email.subject == "Urgent: your account will be suspended"
+    assert email.links == [
+        Link("http://192.0.2.15/paypal/login", "https://www.paypal.com/login"),
+        Link("http://claim-refund.example.xyz/form", "Click here"),
+    ]
+    assert "unusual activity" in email.body
+
+
+def test_plain_text_link_drops_the_full_stop_after_it():
+    email = parse_email((SAMPLES / "legitimate.txt").read_bytes())
+    assert [link.url for link in email.links] == ["https://www.example.com/notes/tuesday"]
+
+
+def test_file_without_headers_is_all_body():
+    email = parse_email(b"Dear customer: go to http://evil.example/login now")
+    assert email.sender == ""
+    assert email.body.startswith("Dear customer")
+    assert [link.url for link in email.links] == ["http://evil.example/login"]
+
+
+def test_link_in_both_html_and_plain_text_is_kept_once():
+    email = parse_email(
+        b"Subject: Hi\nContent-Type: multipart/alternative; boundary=XX\n\n"
+        b"--XX\nContent-Type: text/plain\n\nGo to http://evil.example/login\n"
+        b'--XX\nContent-Type: text/html\n\n<a href="http://evil.example/login">Click here</a>\n--XX--\n'
+    )
+    assert email.links == [Link("http://evil.example/login", "Click here")]
+
+
+def test_unknown_character_set_does_not_crash():
+    email = parse_email(b"Subject: Hi\nContent-Type: text/plain; charset=made-up\n\nHello there")
+    assert "Hello there" in email.body

@@ -1,0 +1,38 @@
+"""Command line entry point: python scan.py samples/phishing.txt"""
+
+import sys
+from pathlib import Path
+
+from phisheye.checks.links import check_links
+from phisheye.parser import parse_email
+
+# Every check takes a ParsedEmail and returns a list of Findings.
+CHECKS = [check_links]
+
+
+def main() -> int:
+    if len(sys.argv) != 2:
+        print("Usage: python scan.py <email file>")
+        return 2
+
+    path = Path(sys.argv[1])
+    try:
+        raw = path.read_bytes()
+    except OSError as error:
+        print(f"Could not read {path}: {error.strerror}")
+        return 2
+
+    email = parse_email(raw)
+    findings = [finding for check in CHECKS for finding in check(email)]
+
+    print(f"From:    {email.sender or '(none)'}")
+    print(f"Subject: {email.subject or '(none)'}")
+    print(f"Indicators found: {len(findings)}")
+    for finding in findings:
+        print(f"  - [{finding.check}] {finding.description}")
+    # The verdict comes later, together with risk scoring.
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,13 @@
+From: "Dana Levi" <dana@example.com>
+To: customer@example.com
+Subject: Notes from Tuesday
+Date: Wed, 23 Dec 2026 09:00:00 +0200
+MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+The meeting notes are here: https://www.example.com/notes/tuesday.
+See you next week.
+
+Dana

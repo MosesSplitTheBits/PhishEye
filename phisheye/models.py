@@ -1,0 +1,24 @@
+"""The data that moves through the app. A dataclass is like a Java record."""
+
+from dataclasses import dataclass, field
+
+
+@dataclass
+class Link:
+    url: str   # where the link really goes
+    text: str  # what the reader sees
+
+
+@dataclass
+class ParsedEmail:
+    sender: str = ""
+    subject: str = ""
+    body: str = ""
+    links: list[Link] = field(default_factory=list)
+
+
+@dataclass
+class Finding:
+    """One indicator that a check found."""
+    check: str        # which check found it, e.g. "suspicious_link"
+    description: str  # why it is suspicious, in words a user understands

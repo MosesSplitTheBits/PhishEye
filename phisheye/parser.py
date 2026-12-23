@@ -1,0 +1,57 @@
+"""Turns the raw bytes of an email file into a ParsedEmail."""
+
+import re
+from email import message_from_bytes, policy
+
+from bs4 import BeautifulSoup
+
+from phisheye.models import Link, ParsedEmail
+
+URL_PATTERN = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
+
+
+def parse_email(raw: bytes) -> ParsedEmail:
+    message = message_from_bytes(raw, policy=policy.default)
+
+    # A file with only the body text has no headers, so treat all of it as body.
+    if not any(name in message for name in ("From", "To", "Subject", "Date")):
+        text = raw.decode("utf-8", errors="replace")
+        return ParsedEmail(body=text, links=links_in_text(text))
+
+    # Many emails carry the same message twice: as plain text and as HTML.
+    plain_text = read_part(message.get_body(preferencelist=("plain",)))
+    html = BeautifulSoup(read_part(message.get_body(preferencelist=("html",))), "html.parser")
+
+    links = links_in_html(html)
+    html_urls = {link.url for link in links}
+    for link in links_in_text(plain_text):
+        if link.url not in html_urls:
+            links.append(link)
+
+    return ParsedEmail(
+        sender=str(message.get("From", "")),
+        subject=str(message.get("Subject", "")),
+        body=plain_text or html.get_text(),
+        links=links,
+    )
+
+
+def links_in_html(html: BeautifulSoup) -> list[Link]:
+    """One Link for every <a href="url">text</a>."""
+    return [Link(url=a["href"].strip(), text=a.get_text().strip()) for a in html.find_all("a", href=True)]
+
+
+def links_in_text(text: str) -> list[Link]:
+    """One Link for every http(s) address, without the punctuation after it."""
+    urls = [url.rstrip(".,;:!?)]") for url in URL_PATTERN.findall(text)]
+    return [Link(url=url, text=url) for url in urls]
+
+
+def read_part(part) -> str:
+    """The text of one part of the email. Empty string if the email doesn't have that part."""
+    if part is None:
+        return ""
+    try:
+        return part.get_content()
+    except LookupError:  # the email names a character set Python doesn't know
+        return part.get_payload(decode=True).decode("utf-8", errors="replace")
