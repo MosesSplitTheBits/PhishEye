@@ -15,13 +15,18 @@ PHRASES: dict[str, list[str]] = {
     "request for details or money": [
         "confirm your password", "confirm your details", "verify your account", "update your payment",
         "לאמת את הפרטים", "עדכון פרטי האשראי", "להזין את הסיסמה",
+        "copy of your passport", "copy of your id", "צילום דרכון", "עותק של הדרכון", "צילום תעודת זהות",
+    ],
+    "a promise of money or a prize": [
+        "you have won", "you've won", "you have been selected", "you've been selected", "claim your prize",
+        "next of kin", "my inheritance", "זכית בפרס", "נבחרת לזכות", "הירושה שלי",
     ],
 }
 
 
 def clean_text(text: str) -> str:
-    """Lowercase, with every line break or run of spaces turned into one space."""
-    return " ".join(text.lower().split())
+    """Lowercase, with straight apostrophes and single spaces."""
+    return " ".join(text.lower().replace("’", "'").split())
 
 
 def check_wording(email: ParsedEmail) -> list[Finding]:

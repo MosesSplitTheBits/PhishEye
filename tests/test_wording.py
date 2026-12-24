@@ -14,6 +14,8 @@ def test_clean_text_joins_lines_and_lowercases():
     ("Your account will be suspended", "Confirm your\npassword within 24 hours", 3),
     ("Final notice", "Act now", 1),                                   # two phrases, one kind
     ("חשבונך ייחסם", "יש לאמת את הפרטים תוך 24 שעות", 3),
+    ("Good news", "You’ve been selected! Send a copy of your passport", 2),
+    ("ברכות", "אשמח לעזרה עם הירושה שלי", 1),
     ("Password policy", "The new password rules are not urgent.", 0),
     ("סיכום פגישה", "הסיסמה לזום נשלחה אתמול. נתראה בעוד 24 שעות", 0),
     ("", "", 0),

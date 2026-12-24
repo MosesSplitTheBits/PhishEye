@@ -12,6 +12,8 @@ class Link:
 @dataclass
 class ParsedEmail:
     sender: str = ""
+    reply_to: str = ""  # where an answer goes, if not back to the sender
+    dmarc: str = ""     # what the mail server decided: "pass", "fail", "missing", or "" if not checked
     subject: str = ""
     body: str = ""
     links: list[Link] = field(default_factory=list)

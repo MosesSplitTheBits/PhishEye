@@ -1,5 +1,7 @@
 from pathlib import Path
 
+import pytest
+
 from phisheye.models import Link
 from phisheye.parser import parse_email
 
@@ -66,3 +68,15 @@ def test_broken_header_does_not_crash():
     email = parse_email(b'From: "\nSubject: Hi\n\nGo to http://evil.example/login')
     assert email.sender == '"'
     assert [link.url for link in email.links] == ["http://evil.example/login"]
+
+
+@pytest.mark.parametrize("header, expected", [
+    (b"", ""),
+    (b"Authentication-Results: mx.example; spf=pass; dmarc=pass (p=REJECT)\n", "pass"),
+    (b"Authentication-Results: mx.example; dmarc=fail\n", "fail"),
+    (b"Authentication-Results: mx.example; spf=pass\n", "missing"),
+    (b"Authentication-Results: mx.example; arc=pass (dmarc=pass)\n", "missing"),  # quotes another server
+    (b"Authentication-Results: mx.example; dmarc=fail\nAuthentication-Results: fake; dmarc=pass\n", "fail"),
+])
+def test_dmarc_result(header, expected):
+    assert parse_email(b"From: a@b.example\n" + header + b"\nHello").dmarc == expected

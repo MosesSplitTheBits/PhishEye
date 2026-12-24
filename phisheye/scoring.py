@@ -8,8 +8,11 @@ POINTS: dict[str, int] = {
     "spoofed_sender": 35,
     "dangerous_attachment": 35,
     "ip_address_link": 25,
+    "private_reply_address": 20,
     "suspicious_wording": 15,
+    "no_dmarc_pass": 15,
     "uncommon_domain_ending": 10,
+    "short_link": 10,
 }
 
 

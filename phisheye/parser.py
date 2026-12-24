@@ -43,11 +43,23 @@ def read_message(message) -> ParsedEmail:
 
     return ParsedEmail(
         sender=str(message.get("From", "")),
+        reply_to=str(message.get("Reply-To", "")),
+        dmarc=dmarc_result(message),
         subject=str(message.get("Subject", "")),
         body=(plain_text + "\n" + html.get_text()).strip(),
         links=links,
         attachments=attachment_names(message),
     )
+
+
+def dmarc_result(message) -> str:
+    """The DMARC result that the receiving mail server wrote in the email."""
+    header = message.get("Authentication-Results")  # the first one is from the last server, ours
+    if header is None:
+        return ""
+    without_comments = re.sub(r"\([^)]*\)", "", str(header))  # (...) can quote other servers
+    result = re.search(r"\bdmarc=(\w+)", without_comments)
+    return result[1].lower() if result else "missing"
 
 
 def attachment_names(message) -> list[str]:

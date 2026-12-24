@@ -11,7 +11,7 @@ from phisheye.scoring import POINTS, get_score, get_verdict
     (["uncommon_domain_ending"], 10),
     (["hidden_link", "ip_address_link"], 60),
     (["suspicious_wording", "suspicious_wording"], 15),  # the same sign counts once
-    (list(POINTS), 100),                                 # adds up to 155, stops at 100
+    (list(POINTS), 100),                                 # adds up to 200, stops at 100
 ])
 def test_get_score(signs, expected):
     findings = [Finding("any layer", sign, "") for sign in signs]

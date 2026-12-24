@@ -63,3 +63,15 @@ def test_check_links_reports_each_problem():
 def test_check_links_is_quiet_on_a_normal_link():
     email = ParsedEmail(links=[Link("https://www.example.com/notes", "https://www.example.com/notes")])
     assert check_links(email) == []
+
+
+@pytest.mark.parametrize("url, expected", [
+    ("evil.xyz/login", ["uncommon_domain_ending", "hidden_link"]),  # http:// is missing
+    ("https://bit.ly/abc", ["short_link", "hidden_link"]),
+    ("urlr.me/abc", ["short_link", "hidden_link"]),
+    ("mailto:help@evil.xyz", []),
+    ("#top", []),
+])
+def test_links_without_http_and_short_links(url, expected):
+    findings = check_links(ParsedEmail(links=[Link(url, "www.paypal.com")]))
+    assert [finding.check for finding in findings] == expected

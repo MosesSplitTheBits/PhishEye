@@ -1,5 +1,6 @@
 """Check 1: suspicious links."""
 import ipaddress
+import re
 from urllib.parse import urlparse
 
 from phisheye.models import Finding, Link, ParsedEmail
@@ -13,9 +14,15 @@ UNCOMMON_TLDS: set[str] = {
     "top", "xyz", "shop", "vip", "bond", "click",
 }
 
+# Services that replace a long link with a short one, which hides where it leads.
+# Source for the first five: https://cofense.com/blog/the-6-url-shorteners-you-didn-t-know-were-helping-hackers
+SHORTENERS: set[str] = {"t.ly", "tinyurl.com", "rebrand.ly", "is.gd", "goo.su", "bit.ly", "urlr.me"}
+
 
 def get_host(url: str) -> str:
     """'https://www.example.com/login' -> 'www.example.com'. Empty string if there is no host."""
+    if re.match(r"[\w-]+(\.[\w-]+)+", url):  # starts with a name like evil.xyz, so http:// is missing
+        url = "http://" + url
     try:
         return (urlparse(url).hostname or "").lower()
     except ValueError:
@@ -61,7 +68,7 @@ def text_hides_real_host(link: Link) -> bool:
 
 
 def check_links(email: ParsedEmail) -> list[Finding]:
-    """Run the three tests above on every link and return one Finding per problem."""
+    """Run every test on every link and return one Finding per problem."""
     findings: list[Finding] = []
     for link in email.links:
         host = get_host(link.url)
@@ -69,6 +76,8 @@ def check_links(email: ParsedEmail) -> list[Finding]:
             findings.append(Finding("links", "ip_address_link", f"Link goes to an IP address: {link.url}"))
         if has_uncommon_tld(host):
             findings.append(Finding("links", "uncommon_domain_ending", f"Link uses an uncommon domain ending: {link.url}"))
+        if host.removeprefix("www.") in SHORTENERS:
+            findings.append(Finding("links", "short_link", f"Short link hides where it leads: {link.url}"))
         if text_hides_real_host(link):
             findings.append(Finding("links", "hidden_link", f"Link text shows '{link.text}' but goes to {link.url}"))
     return findings

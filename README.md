@@ -28,8 +28,11 @@ Each sign adds points, and stronger signs add more.
 | Sender imitates a known brand | 35 |
 | Dangerous attachment | 35 |
 | Link goes to an IP address | 25 |
-| Pressure or requests for secrets | 15 |
+| Answers go to a private mailbox | 20 |
+| Pressure, requests for secrets or promises of money | 15 |
+| The mail server has no DMARC pass | 15 |
 | Uncommon domain ending | 10 |
+| Short link | 10 |
 
 The points are added up. Each sign counts once, and the total stops at 100.
 
@@ -50,3 +53,7 @@ The sender check compares whole words with a short list of brands, so it can be 
 - **Joined words get through:** `paypalsecurity.com` is one word, so it doesn't match `paypal`.
 - **Misspellings get through:** `paypall.com` isn't caught. Only `1` for `l` and `0` for `o` are.
 - **Honest senders can be flagged:** for example, a shop called "Apple Repair Center".
+- **Hebrew brand names get through:** only names in English letters are compared.
+
+A DMARC pass proves which domain sent the email, not that the sender is honest. A small business
+without DMARC gets 15 points and stays low risk.
