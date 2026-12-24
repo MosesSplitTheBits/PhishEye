@@ -53,4 +53,5 @@ def test_get_words(text, expected):
 def test_check_sender(sender, expected_findings):
     findings = check_sender(ParsedEmail(sender=sender))
     assert len(findings) == expected_findings
+    assert all(finding.layer == "identity" for finding in findings)
     assert all(finding.check == "spoofed_sender" for finding in findings)

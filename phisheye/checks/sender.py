@@ -41,5 +41,5 @@ def check_sender(email: ParsedEmail) -> list[Finding]:
     words = get_words(email.sender)  # the whole line: name and address
     for brand in BRANDS:
         if brand in words and not is_real_domain(domain, brand):
-            findings.append(Finding("spoofed_sender", f"Sender claims to be {brand}, but the address is at {domain}"))
+            findings.append(Finding("identity", "spoofed_sender", f"Sender claims to be {brand}, but the address is at {domain}"))
     return findings

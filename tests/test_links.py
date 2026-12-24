@@ -55,7 +55,9 @@ def test_check_links_reports_each_problem():
         Link("http://192.0.2.15/login", "https://www.paypal.com/login"),  # IP + hidden host
         Link("http://prize.xyz/form", "Click here"),                      # uncommon TLD
     ])
-    assert len(check_links(email)) == 3
+    findings = check_links(email)
+    assert len(findings) == 3
+    assert all(finding.layer == "links" for finding in findings)
 
 
 def test_check_links_is_quiet_on_a_normal_link():

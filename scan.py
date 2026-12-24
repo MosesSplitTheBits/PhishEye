@@ -30,7 +30,7 @@ def main() -> int:
     print(f"Subject: {email.subject or '(none)'}")
     print(f"Indicators found: {len(findings)}")
     for finding in findings:
-        print(f"  - [{finding.check}] {finding.description}")
+        print(f"  - [{finding.layer}/{finding.check}] {finding.description}")
     # The verdict comes later, together with risk scoring.
     return 0
 

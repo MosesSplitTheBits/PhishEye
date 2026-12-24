@@ -66,9 +66,9 @@ def check_links(email: ParsedEmail) -> list[Finding]:
     for link in email.links:
         host = get_host(link.url)
         if is_ip_address(host):
-            findings.append(Finding("suspicious_link", f"Link goes to an IP address: {link.url}"))
+            findings.append(Finding("links", "suspicious_link", f"Link goes to an IP address: {link.url}"))
         if has_uncommon_tld(host):
-            findings.append(Finding("suspicious_link", f"Link uses an uncommon domain ending: {link.url}"))
+            findings.append(Finding("links", "suspicious_link", f"Link uses an uncommon domain ending: {link.url}"))
         if text_hides_real_host(link):
-            findings.append(Finding("suspicious_link", f"Link text shows '{link.text}' but goes to {link.url}"))
+            findings.append(Finding("links", "suspicious_link", f"Link text shows '{link.text}' but goes to {link.url}"))
     return findings
