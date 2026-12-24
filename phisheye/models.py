@@ -15,6 +15,7 @@ class ParsedEmail:
     subject: str = ""
     body: str = ""
     links: list[Link] = field(default_factory=list)
+    attachments: list[str] = field(default_factory=list)  # file names only
 
 
 @dataclass

@@ -50,3 +50,13 @@ def test_body_includes_both_plain_text_and_html():
     )
     assert "Monthly newsletter" in email.body
     assert "Confirm your password" in email.body
+
+
+def test_attachment_names_are_collected():
+    email = parse_email(
+        b"Subject: Hi\nContent-Type: multipart/mixed; boundary=XX\n\n"
+        b"--XX\nContent-Type: text/plain\n\nSee attached\n"
+        b'--XX\nContent-Type: application/pdf\nContent-Disposition: attachment; filename="invoice.pdf.exe"\n\nabc\n--XX--\n'
+    )
+    assert email.attachments == ["invoice.pdf.exe"]
+    assert "See attached" in email.body

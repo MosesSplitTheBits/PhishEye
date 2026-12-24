@@ -34,7 +34,13 @@ def parse_email(raw: bytes) -> ParsedEmail:
         subject=str(message.get("Subject", "")),
         body=(plain_text + "\n" + html.get_text()).strip(),
         links=links,
+        attachments=attachment_names(message),
     )
+
+
+def attachment_names(message) -> list[str]:
+    """The file name of every part that has one. walk() also visits parts inside other parts."""
+    return [part.get_filename() for part in message.walk() if part.get_filename()]
 
 
 def links_in_html(html: BeautifulSoup) -> list[Link]:
