@@ -9,3 +9,6 @@ __pycache__/
 
 # Secrets
 .env
+
+# Real emails for local testing, never uploaded
+real_emails/
