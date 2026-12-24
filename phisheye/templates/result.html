@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}{{ result.verdict }} - PhishEye{% endblock %}
+
+{% block content %}
+<section class="verdict {{ result.verdict | lower | replace(' ', '-') }}">
+  <h1>{{ result.verdict }}</h1>
+  <p class="score">{{ result.score }}<small>/100</small></p>
+</section>
+
+<dl>
+  <dt>From</dt><dd>{{ result.sender or "(none)" }}</dd>
+  <dt>Subject</dt><dd dir="auto">{{ result.subject or "(none)" }}</dd>
+</dl>
+
+{% for layer, question in layers.items() %}
+{% set found = result.findings | selectattr("layer", "equalto", layer) | list %}
+<details class="layer {{ 'found' if found }}">
+  <summary>
+    <h2>{{ layer | capitalize }}</h2> <span>{{ question }}</span> <strong>{{ found | length or "Nothing" }} found</strong>
+  </summary>
+  <ul>{% for finding in found %}<li>{{ finding.description }}</li>{% else %}<li>Nothing suspicious here.</li>{% endfor %}</ul>
+</details>
+{% endfor %}
+
+<p><a href="/">Scan another email</a></p>
+{% endblock %}

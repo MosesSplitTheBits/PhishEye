@@ -12,6 +12,12 @@ python scan.py samples/phishing.txt
 python -m pytest
 ```
 
+To open the website, run this and go to http://localhost:8000:
+
+```bash
+uvicorn phisheye.web:app --reload
+```
+
 ## Risk scoring
 
 Each sign adds points, and stronger signs add more.

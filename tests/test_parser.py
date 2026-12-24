@@ -60,3 +60,9 @@ def test_attachment_names_are_collected():
     )
     assert email.attachments == ["invoice.pdf.exe"]
     assert "See attached" in email.body
+
+
+def test_broken_header_does_not_crash():
+    email = parse_email(b'From: "\nSubject: Hi\n\nGo to http://evil.example/login')
+    assert email.sender == '"'
+    assert [link.url for link in email.links] == ["http://evil.example/login"]

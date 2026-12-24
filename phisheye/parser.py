@@ -16,9 +16,21 @@ def parse_email(raw: bytes) -> ParsedEmail:
 
     # A file with only the body text has no headers, so treat all of it as body.
     if not any(name in message for name in ("From", "To", "Subject", "Date")):
-        text = raw.decode("utf-8", errors="replace")
-        return ParsedEmail(body=text, links=links_in_text(text))
+        return read_as_text(raw)
+    try:
+        return read_message(message)
+    except Exception:  # Python's email library fails in several ways on broken headers
+        return read_as_text(raw)
 
+
+def read_as_text(raw: bytes) -> ParsedEmail:
+    """A simpler way to read a file that isn't a proper email."""
+    text = raw.decode("utf-8", errors="replace")
+    sender = re.search(r"^From:(.*)", text, re.IGNORECASE | re.MULTILINE)
+    return ParsedEmail(sender=sender[1].strip() if sender else "", body=text, links=links_in_text(text))
+
+
+def read_message(message) -> ParsedEmail:
     # Many emails carry the same message twice: as plain text and as HTML.
     plain_text = read_part(message.get_body(preferencelist=("plain",)))
     html = BeautifulSoup(read_part(message.get_body(preferencelist=("html",))), "html.parser")

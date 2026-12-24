@@ -24,3 +24,13 @@ class Finding:
     layer: str        # which part of the email: "identity", "links", "attachments" or "content"
     check: str        # which check found it, e.g. "hidden_link"
     description: str  # why it is suspicious, in words a user understands
+
+
+@dataclass
+class ScanResult:
+    """What the user sees. It leaves out the email body on purpose, for privacy."""
+    sender: str
+    subject: str
+    score: int
+    verdict: str
+    findings: list[Finding]

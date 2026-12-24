@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Is this email phishing?</h1>
+<p class="muted">PhishEye scans the email and doesn't keep its text.</p>
+
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+
+<form action="/scan" method="post" enctype="multipart/form-data">
+  <label for="file">Upload an email (.eml or .txt)</label>
+  <input type="file" id="file" name="file" accept=".eml,.txt">
+
+  <label for="source">Or paste its source</label>
+  <textarea id="source" name="source" rows="10" placeholder="From: ..."></textarea>
+  <p class="muted">In Gmail: open the email, choose the three dots, then Show original.</p>
+
+  <button type="submit">Scan email</button>
+</form>
+{% endblock %}
