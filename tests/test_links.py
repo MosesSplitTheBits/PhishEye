@@ -56,7 +56,7 @@ def test_check_links_reports_each_problem():
         Link("http://prize.xyz/form", "Click here"),                      # uncommon TLD
     ])
     findings = check_links(email)
-    assert len(findings) == 3
+    assert [finding.check for finding in findings] == ["ip_address_link", "hidden_link", "uncommon_domain_ending"]
     assert all(finding.layer == "links" for finding in findings)
 
 

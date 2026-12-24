@@ -14,8 +14,6 @@ python -m pytest
 
 ## Risk scoring
 
-> Planned design. The scoring code isn't written yet.
-
 Each sign adds points, and stronger signs add more.
 
 | Sign | Points |

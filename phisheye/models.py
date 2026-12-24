@@ -22,5 +22,5 @@ class ParsedEmail:
 class Finding:
     """One indicator that a check found."""
     layer: str        # which part of the email: "identity", "links", "attachments" or "content"
-    check: str        # which check found it, e.g. "suspicious_link"
+    check: str        # which check found it, e.g. "hidden_link"
     description: str  # why it is suspicious, in words a user understands
