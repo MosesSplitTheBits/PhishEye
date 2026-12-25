@@ -33,9 +33,9 @@ resource "aws_launch_template" "app" {
     http_put_response_hop_limit = 1
   }
 
-  # Slow down under long load instead of charging extra
+  # Full speed from the first second. Long heavy load costs a little extra
   credit_specification {
-    cpu_credits = "standard"
+    cpu_credits = "unlimited"
   }
 
   tag_specifications {
@@ -52,9 +52,9 @@ resource "aws_autoscaling_group" "app" {
   vpc_zone_identifier = aws_subnet.app[*].id
   target_group_arns   = [aws_lb_target_group.app.arn]
 
-  # Trust the load balancer's check, but give a new server 3 minutes to start
+  # Trust the load balancer's check, but give a new server 5 minutes to start
   health_check_type         = "ELB"
-  health_check_grace_period = 180
+  health_check_grace_period = 300
 
   # apply ends only when both servers answer
   wait_for_elb_capacity = 2
