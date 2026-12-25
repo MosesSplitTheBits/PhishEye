@@ -28,6 +28,34 @@ The email's text is not saved. A finding can quote a link or a short phrase from
 
 If the database is down, scanning still works and only the history is unavailable.
 
+## Deploy to AWS
+
+Two servers in two zones run the container behind a load balancer, and RDS keeps the history.
+The servers have no public address. Terraform, the AWS CLI and Docker are needed.
+
+```bash
+# 1. The image store, once
+terraform -chdir=infra/registry init
+terraform -chdir=infra/registry apply
+
+# 2. Build the container and push it
+REPO=$(terraform -chdir=infra/registry output -raw repository_url)
+aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin "${REPO%%/*}"
+docker build --platform linux/arm64 --provenance=false -t "${REPO}:v1" .
+docker push "${REPO}:v1"
+
+# 3. Only this address may open the site. The file stays out of Git
+echo "allowed_ips = [\"$(curl -s https://checkip.amazonaws.com)/32\"]" > infra/terraform.tfvars
+
+# 4. Everything else. The end prints site_url
+terraform -chdir=infra init
+terraform -chdir=infra apply
+```
+
+A pushed version can't be overwritten. For new code, push `v2` and set `image_tag = "v2"`
+in `terraform.tfvars`. `terraform -chdir=infra destroy` deletes everything except the image store,
+including the saved history.
+
 ## Risk scoring
 
 Each sign adds points, and stronger signs add more.

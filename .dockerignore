@@ -1,0 +1,6 @@
+# Leave everything out, then allow only what the image needs.
+# This keeps .env and real_emails out of it.
+*
+!requirements.txt
+!phisheye
+**/__pycache__

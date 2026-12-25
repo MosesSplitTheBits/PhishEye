@@ -1,4 +1,4 @@
-# Load balancer: open to everyone, port 80 only
+# Load balancer: only the allowed addresses, port 80 only
 resource "aws_security_group" "alb" {
   name        = "phisheye-alb"
   description = "Load balancer"
@@ -8,7 +8,7 @@ resource "aws_security_group" "alb" {
     from_port   = 80
     to_port     = 80
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"]
+    cidr_blocks = var.allowed_ips
   }
 
   egress {
