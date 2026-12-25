@@ -12,11 +12,21 @@ python scan.py samples/phishing.txt
 python -m pytest
 ```
 
-To open the website, run this and go to http://localhost:8000:
+To open the website, start the database (Docker must be running), then the site,
+and go to http://localhost:8000:
 
 ```bash
-uvicorn phisheye.web:app --reload
+cp .env.example .env
+docker compose up -d
+uvicorn phisheye.web:app --reload --env-file .env
 ```
+
+## Scan history
+
+Each scan is saved in PostgreSQL: the date, sender, subject, score, verdict and findings.
+The email's text is not saved. A finding can quote a link or a short phrase from the email.
+
+If the database is down, scanning still works and only the history is unavailable.
 
 ## Risk scoring
 

@@ -1,0 +1,15 @@
+# The database for local work. On AWS, RDS takes its place.
+services:
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: phisheye
+      POSTGRES_DB: phisheye
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Copy .env.example to .env first}
+    ports:
+      - "127.0.0.1:5432:5432"  # reachable from this computer only
+    volumes:
+      - db-data:/var/lib/postgresql
+
+volumes:
+  db-data:

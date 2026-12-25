@@ -3,6 +3,7 @@
 {% block title %}{{ result.verdict }} - PhishEye{% endblock %}
 
 {% block content %}
+{% if not saved %}<p class="error" role="alert">This scan wasn't saved to the history.</p>{% endif %}
 <section class="verdict {{ result.verdict | lower | replace(' ', '-') }}">
   <h1>{{ result.verdict }}</h1>
   <p class="score">{{ result.score }}<small>/100</small></p>

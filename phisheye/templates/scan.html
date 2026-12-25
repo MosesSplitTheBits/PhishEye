@@ -2,7 +2,7 @@
 
 {% block content %}
 <h1>Is this email phishing?</h1>
-<p class="muted">PhishEye scans the email and doesn't keep its text.</p>
+<p class="muted">PhishEye saves the sender, the subject and the result, but not the email's text.</p>
 
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
