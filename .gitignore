@@ -12,3 +12,9 @@ __pycache__/
 
 # Real emails for local testing, never uploaded
 real_emails/
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
