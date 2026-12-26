@@ -10,4 +10,6 @@ COPY --chmod=755 phisheye phisheye
 # Not root, so a break-in can do less
 USER nobody
 EXPOSE 8000
-CMD ["uvicorn", "phisheye.web:app", "--host", "0.0.0.0", "--port", "8000"]
+# The load balancer keeps quiet connections for 60 seconds. We wait longer, so it
+# always hangs up first and never sends a request on a line that we just closed
+CMD ["uvicorn", "phisheye.web:app", "--host", "0.0.0.0", "--port", "8000", "--timeout-keep-alive", "75"]
