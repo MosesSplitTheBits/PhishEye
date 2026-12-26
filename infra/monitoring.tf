@@ -145,3 +145,23 @@ resource "aws_cloudwatch_metric_alarm" "failed_saves" {
   treat_missing_data  = "notBreaching"
   alarm_actions       = [aws_sns_topic.alerts.arn]
 }
+
+# Can wait for the morning: the site works, but we can't see inside it.
+# Health checks write lines all the time, so in a healthy system silence is a problem
+resource "aws_cloudwatch_metric_alarm" "no_logs" {
+  alarm_name          = "MORNING-phisheye-no-logs"
+  alarm_description   = "No log lines arrive from any server. Check the servers' permission to write logs."
+  namespace           = "AWS/Logs"
+  metric_name         = "IncomingLogEvents"
+  dimensions          = { LogGroupName = aws_cloudwatch_log_group.app.name }
+  statistic           = "Sum"
+  comparison_operator = "LessThanThreshold"
+  threshold           = 1
+  period              = 60
+  evaluation_periods  = 5
+  treat_missing_data  = "breaching" # no lines means no data, not 0
+  alarm_actions       = [aws_sns_topic.alerts.arn]
+
+  # Created after the servers and deleted before them, like the alarms above
+  depends_on = [aws_autoscaling_group.app]
+}
