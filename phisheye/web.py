@@ -53,6 +53,8 @@ def scan(request: Request, file: UploadFile | None = None, source: str = Form(""
         return show_error(request, "This email is larger than 10 MB.", 413)
 
     result = scan_email(raw)
+    if not result.sender:  # random text, or only part of an email
+        return show_error(request, "This doesn't look like an email: it has no sender. Include the line that starts with From:", 400)
     return show_result(request, result, saved=try_to_save(result))
 
 

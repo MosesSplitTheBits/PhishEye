@@ -26,6 +26,9 @@ uvicorn phisheye.web:app --reload --env-file .env
 Each scan is saved in PostgreSQL: the date, sender, subject, score, verdict and findings.
 The email's text is not saved. A finding can quote a link or a short phrase from the email.
 
+The website only accepts an email that has a sender (a `From:` line). Anything else gets an error
+and is not saved.
+
 If the database is down, scanning still works and only the history is unavailable.
 
 ## Deploy to AWS

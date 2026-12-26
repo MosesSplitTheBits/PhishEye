@@ -1,6 +1,7 @@
 """Turns the raw bytes of an email file into a ParsedEmail."""
 
 import re
+from codecs import BOM_UTF8
 from email import message_from_bytes, policy
 
 from bs4 import BeautifulSoup
@@ -12,6 +13,7 @@ URL_PATTERN = re.compile(r"https?://[^\s<>\"']+", re.IGNORECASE)
 
 
 def parse_email(raw: bytes) -> ParsedEmail:
+    raw = raw.removeprefix(BOM_UTF8)  # invisible mark some Windows programs add, it hides the first header
     message = message_from_bytes(raw, policy=policy.default)
 
     # A file with only the body text has no headers, so treat all of it as body.

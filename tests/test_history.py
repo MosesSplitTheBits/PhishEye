@@ -28,9 +28,14 @@ def test_scan_appears_in_the_history():
     assert 'href="/history/1"' in page
 
 
+def test_text_without_a_sender_is_not_saved():
+    client.post("/scan", data={"source": "just some random text"})
+    assert "No scans yet" in client.get("/history").text
+
+
 def test_newest_scan_comes_first():
-    client.post("/scan", data={"source": "Subject: First\n\nHi"})
-    client.post("/scan", data={"source": "Subject: Second\n\nHi"})
+    client.post("/scan", data={"source": "From: a@b.example\nSubject: First\n\nHi"})
+    client.post("/scan", data={"source": "From: a@b.example\nSubject: Second\n\nHi"})
     page = client.get("/history").text
     assert page.index("Second") < page.index("First")
 

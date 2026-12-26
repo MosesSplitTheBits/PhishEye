@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 from phisheye.web import MAX_EMAIL_BYTES, app
@@ -37,6 +38,15 @@ def test_nothing_sent():
     response = client.post("/scan", data={"source": "  "})
     assert response.status_code == 400
     assert "Choose a file or paste an email first." in response.text
+
+
+@pytest.mark.parametrize("text", ["just some random text", "Subject: Hi\n\nNo sender here", "From:\nSubject: Hi\n\nEmpty sender"])
+def test_text_without_a_sender(text):
+    pasted = client.post("/scan", data={"source": text})
+    uploaded = client.post("/scan", files={"file": ("note.txt", text.encode())})
+    for response in (pasted, uploaded):
+        assert response.status_code == 400
+        assert "it has no sender" in response.text
 
 
 def test_email_that_is_too_large():

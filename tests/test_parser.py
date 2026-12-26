@@ -30,6 +30,12 @@ def test_file_without_headers_is_all_body():
     assert [link.url for link in email.links] == ["http://evil.example/login"]
 
 
+def test_file_that_starts_with_a_windows_mark():
+    email = parse_email(b"\xef\xbb\xbfFrom: a@b.example\nSubject: Hi\n\nHello")
+    assert email.sender == "a@b.example"
+    assert email.subject == "Hi"
+
+
 def test_link_in_both_html_and_plain_text_is_kept_once():
     email = parse_email(
         b"Subject: Hi\nContent-Type: multipart/alternative; boundary=XX\n\n"
