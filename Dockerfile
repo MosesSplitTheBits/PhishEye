@@ -5,7 +5,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY phisheye phisheye
+COPY --chmod=755 phisheye phisheye
 
 # Not root, so a break-in can do less
 USER nobody
