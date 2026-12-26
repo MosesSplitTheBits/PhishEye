@@ -3,6 +3,11 @@ variable "allowed_ips" {
   type        = list(string)
 }
 
+variable "alert_email" {
+  description = "Who gets the alarms. Set in terraform.tfvars, which stays out of Git"
+  type        = string
+}
+
 variable "image_tag" {
   description = "Which version of the container the servers run"
   type        = string

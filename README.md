@@ -47,8 +47,11 @@ aws ecr get-login-password --region eu-north-1 | docker login --username AWS --p
 docker build --platform linux/arm64 --provenance=false -t "${REPO}:v1" .
 docker push "${REPO}:v1"
 
-# 3. Only this address may open the site. The file stays out of Git
-echo "allowed_ips = [\"$(curl -s https://checkip.amazonaws.com)/32\"]" > infra/terraform.tfvars
+# 3. Who may open the site, and who gets the alarms. The file stays out of Git
+cat > infra/terraform.tfvars <<EOF
+allowed_ips = ["$(curl -s https://checkip.amazonaws.com)/32"]
+alert_email = "you@example.com"
+EOF
 
 # 4. Everything else. The end prints site_url
 terraform -chdir=infra init

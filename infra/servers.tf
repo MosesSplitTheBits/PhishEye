@@ -25,12 +25,18 @@ resource "aws_launch_template" "app" {
     image      = data.aws_ecr_image.app.image_uri
     db_host    = aws_db_instance.main.address
     secret_arn = aws_db_instance.main.master_user_secret[0].secret_arn
+    log_group  = aws_cloudwatch_log_group.app.name
   }))
 
   # Only the server itself can use its role, not the container
   metadata_options {
     http_tokens                 = "required"
     http_put_response_hop_limit = 1
+  }
+
+  # CPU numbers every minute instead of every 5
+  monitoring {
+    enabled = true
   }
 
   # Full speed from the first second. Long heavy load costs a little extra
@@ -76,6 +82,7 @@ resource "aws_autoscaling_group" "app" {
   depends_on = [
     aws_route_table_association.app,
     aws_iam_role_policy.read_db_password,
+    aws_iam_role_policy.write_logs,
     aws_iam_role_policy_attachment.pull_image,
   ]
 }

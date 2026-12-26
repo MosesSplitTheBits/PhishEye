@@ -28,6 +28,21 @@ resource "aws_iam_role_policy" "read_db_password" {
   })
 }
 
+# Write to our log group, and nothing else. No reading and no deleting
+resource "aws_iam_role_policy" "write_logs" {
+  name = "write-logs"
+  role = aws_iam_role.app.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [{
+      Effect   = "Allow"
+      Action   = ["logs:CreateLogStream", "logs:PutLogEvents"]
+      Resource = "${aws_cloudwatch_log_group.app.arn}:*"
+    }]
+  })
+}
+
 # Pull images from our private registry
 resource "aws_iam_role_policy_attachment" "pull_image" {
   role       = aws_iam_role.app.name

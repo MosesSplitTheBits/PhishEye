@@ -55,7 +55,15 @@ def scan(request: Request, file: UploadFile | None = None, source: str = Form(""
     result = scan_email(raw)
     if not result.sender:  # random text, or only part of an email
         return show_error(request, "This doesn't look like an email: it has no sender. Include the line that starts with From:", 400)
+    log_findings(result)
     return show_result(request, result, saved=try_to_save(result))
+
+
+def log_findings(result):
+    """CloudWatch counts these lines per category, so keep the words in step with monitoring.tf.
+    Only the names of the checks: nothing from the email goes to the logs."""
+    found = sorted({f"{finding.category}/{finding.check}" for finding in result.findings})
+    log.info("Scan finished: %s", ", ".join(found) or "nothing found")
 
 
 def try_to_save(result) -> bool:

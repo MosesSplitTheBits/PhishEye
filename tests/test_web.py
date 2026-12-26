@@ -58,3 +58,12 @@ def test_html_in_an_email_is_shown_as_text():
     response = client.post("/scan", data={"source": "From: a@example.com\nSubject: <script>alert(1)</script>\n\nHi"})
     assert "<script>" not in response.text
     assert "&lt;script&gt;" in response.text
+
+
+def test_log_names_the_checks_and_nothing_from_the_email(caplog):
+    caplog.set_level("INFO", logger="uvicorn.error")
+    client.post("/scan", data={"source": (SAMPLES / "phishing.txt").read_text()})
+    assert caplog.messages == [
+        "Scan finished: content/suspicious_wording, identity/spoofed_sender, links/hidden_link, "
+        "links/ip_address_link, links/uncommon_domain_ending"
+    ]
