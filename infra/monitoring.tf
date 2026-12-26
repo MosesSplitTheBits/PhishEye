@@ -22,6 +22,20 @@ resource "aws_cloudwatch_log_metric_filter" "findings" {
   }
 }
 
+# All scans. The dashboard divides by it, so no default of 0:
+# with no emails there is no point, instead of a division by zero
+resource "aws_cloudwatch_log_metric_filter" "scans" {
+  name           = "phisheye-scans"
+  log_group_name = aws_cloudwatch_log_group.app.name
+  pattern        = "\"Scan finished\""
+
+  metric_transformation {
+    namespace = "PhishEye"
+    name      = "scans"
+    value     = "1"
+  }
+}
+
 # The user still gets a result when saving fails, so only the log shows it
 resource "aws_cloudwatch_log_metric_filter" "failed_saves" {
   name           = "phisheye-failed-saves"

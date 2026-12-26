@@ -1,0 +1,10 @@
+Authentication-Results: gateway.company.example; spf=pass smtp.mailfrom=lucky.example; dkim=pass
+Authentication-Results: mx.google.com; dkim=pass; spf=pass; dmarc=pass header.from=lucky.example
+From: Prize Team <prizes@lucky.example>
+To: customer@example.com
+Subject: Good news
+Date: Sat, 26 Dec 2026 09:00:00 +0200
+
+Hi,
+
+You have won a gift card. Claim your prize today.

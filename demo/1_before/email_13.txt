@@ -1,0 +1,21 @@
+Authentication-Results: mx.google.com; dkim=pass; spf=pass; dmarc=pass header.from=helpdesk.example
+From: Support <support@helpdesk.example>
+To: customer@example.com
+Subject: Your mailbox
+Date: Sat, 26 Dec 2026 09:00:00 +0200
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="PART"
+
+--PART
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+Your mailbox will be suspended. Open the attached form.
+
+--PART
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="form.docm"
+
+This is a made-up file for the demo. It is not a program.
+--PART--

@@ -1,0 +1,10 @@
+Authentication-Results: gateway.company.example; spf=pass smtp.mailfrom=shop.example; dkim=pass
+Authentication-Results: mx.google.com; dkim=pass; spf=pass; dmarc=pass header.from=shop.example
+From: Shop <news10@shop.example>
+To: customer@example.com
+Subject: Offer number 10
+Date: Sat, 26 Dec 2026 09:00:00 +0200
+
+Hi,
+
+See our new offer: https://shop.example/offer

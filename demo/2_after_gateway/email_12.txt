@@ -1,0 +1,22 @@
+Authentication-Results: gateway.company.example; spf=pass smtp.mailfrom=invoices.example; dkim=pass
+Authentication-Results: mx.google.com; dkim=pass; spf=pass; dmarc=pass header.from=invoices.example
+From: Billing <billing@invoices.example>
+To: customer@example.com
+Subject: Invoice 4471
+Date: Sat, 26 Dec 2026 09:00:00 +0200
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="PART"
+
+--PART
+Content-Type: text/plain; charset="utf-8"
+
+Hi,
+
+The invoice is attached.
+
+--PART
+Content-Type: application/octet-stream
+Content-Disposition: attachment; filename="invoice.pdf.exe"
+
+This is a made-up file for the demo. It is not a program.
+--PART--
