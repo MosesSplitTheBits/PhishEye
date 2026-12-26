@@ -14,11 +14,11 @@
   <dt>Subject</dt><dd dir="auto">{{ result.subject or "(none)" }}</dd>
 </dl>
 
-{% for layer, question in layers.items() %}
-{% set found = result.findings | selectattr("layer", "equalto", layer) | list %}
-<details class="layer {{ 'found' if found }}">
+{% for category, question in categories.items() %}
+{% set found = result.findings | selectattr("category", "equalto", category) | list %}
+<details class="category {{ 'found' if found }}">
   <summary>
-    <h2>{{ layer | capitalize }}</h2> <span>{{ question }}</span> <strong>{{ found | length or "Nothing" }} found</strong>
+    <h2>{{ category | capitalize }}</h2> <span>{{ question }}</span> <strong>{{ found | length or "Nothing" }} found</strong>
   </summary>
   <ul>{% for finding in found %}<li>{{ finding.description }}</li>{% else %}<li>Nothing suspicious here.</li>{% endfor %}</ul>
 </details>

@@ -45,7 +45,7 @@ class SavedFinding(Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
     scan_id: Mapped[int] = mapped_column(ForeignKey("scans.id"), index=True)
-    layer: Mapped[str]
+    category: Mapped[str]
     check: Mapped[str]
     description: Mapped[str]
 
@@ -63,7 +63,7 @@ def save_scan(result: ScanResult):
     """The scan and its findings are saved together, or not at all."""
     create_tables()
     findings = [
-        SavedFinding(layer=f.layer, check=f.check, description=clean(f.description)) for f in result.findings
+        SavedFinding(category=f.category, check=f.check, description=clean(f.description)) for f in result.findings
     ]
     scan = SavedScan(
         sender=clean(result.sender),

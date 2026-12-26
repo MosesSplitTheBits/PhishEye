@@ -14,8 +14,8 @@ from phisheye.scanner import scan_email
 MAX_EMAIL_BYTES = 10 * 1024 * 1024  # 10 MB
 MAX_SCAN_ID = 2**31 - 1  # the largest number the id column can hold
 
-# The four layers, in the order the result page shows them.
-LAYERS = {
+# The four categories, in the order the result page shows them.
+CATEGORIES = {
     "identity": "Who sent it?",
     "links": "Where does it lead?",
     "attachments": "What does it carry?",
@@ -90,7 +90,7 @@ def database_is_down(request: Request, error: SQLAlchemyError):
 
 def show_result(request: Request, result, saved: bool):
     """Works for a new scan and for a saved one, because both have the same field names."""
-    return templates.TemplateResponse(request, "result.html", {"result": result, "layers": LAYERS, "saved": saved})
+    return templates.TemplateResponse(request, "result.html", {"result": result, "categories": CATEGORIES, "saved": saved})
 
 
 def show_error(request: Request, message: str, status_code: int):

@@ -14,7 +14,7 @@ from phisheye.scoring import POINTS, get_score, get_verdict
     (list(POINTS), 100),                                 # adds up to 200, stops at 100
 ])
 def test_get_score(signs, expected):
-    findings = [Finding("any layer", sign, "") for sign in signs]
+    findings = [Finding("any category", sign, "") for sign in signs]
     assert get_score(findings) == expected
 
 

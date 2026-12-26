@@ -24,7 +24,7 @@ def main() -> int:
     print(f"Risk score: {result.score}/100, {result.verdict}")
     print(f"Indicators found: {len(result.findings)}")
     for finding in result.findings:
-        print(f"  - [{finding.layer}/{finding.check}] {finding.description}")
+        print(f"  - [{finding.category}/{finding.check}] {finding.description}")
     return 0
 
 

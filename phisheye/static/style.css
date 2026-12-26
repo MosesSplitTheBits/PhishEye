@@ -32,14 +32,14 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 14px; }
 dt { color: #5b6675; }
 dd { margin: 0; overflow-wrap: anywhere; }
 
-/* Each layer is a strip that opens on a click. A layer with findings is dark. */
-.layer { margin-bottom: 8px; border: 1px solid #c9d0da; border-radius: 8px; background: #fff; overflow: hidden; }
-.layer summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 12px 18px; background: #e6eaf0; font-size: 15px; cursor: pointer; }
-.layer.found summary { background: #34435a; color: #fff; }
-.layer summary:focus-visible { outline: 3px solid #7fb0f5; outline-offset: -3px; }
-.layer h2 { margin: 0; font-size: 20px; }
-.layer strong { margin-left: auto; font-weight: 600; }
-.layer strong::after { content: " +"; }
-.layer[open] strong::after { content: " \2212"; }  /* a minus sign */
-.layer ul { margin: 0; padding: 14px 18px 14px 38px; overflow-wrap: anywhere; }
-.layer li + li { margin-top: 6px; }
+/* Each category is a strip that opens on a click. A category with findings is dark. */
+.category { margin-bottom: 8px; border: 1px solid #c9d0da; border-radius: 8px; background: #fff; overflow: hidden; }
+.category summary { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 12px; padding: 12px 18px; background: #e6eaf0; font-size: 15px; cursor: pointer; }
+.category.found summary { background: #34435a; color: #fff; }
+.category summary:focus-visible { outline: 3px solid #7fb0f5; outline-offset: -3px; }
+.category h2 { margin: 0; font-size: 20px; }
+.category strong { margin-left: auto; font-weight: 600; }
+.category strong::after { content: " +"; }
+.category[open] strong::after { content: " \2212"; }  /* a minus sign */
+.category ul { margin: 0; padding: 14px 18px 14px 38px; overflow-wrap: anywhere; }
+.category li + li { margin-top: 6px; }

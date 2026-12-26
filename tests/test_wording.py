@@ -23,5 +23,5 @@ def test_clean_text_joins_lines_and_lowercases():
 def test_check_wording(subject, body, expected_findings):
     findings = check_wording(ParsedEmail(subject=subject, body=body))
     assert len(findings) == expected_findings
-    assert all(finding.layer == "content" for finding in findings)
+    assert all(finding.category == "content" for finding in findings)
     assert all(finding.check == "suspicious_wording" for finding in findings)

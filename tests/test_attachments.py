@@ -24,5 +24,5 @@ def test_find_danger(file_name, expected):
 def test_check_attachments_reports_each_dangerous_file():
     findings = check_attachments(ParsedEmail(attachments=["invoice.pdf.exe", "budget.xlsm", "photo.jpg"]))
     assert len(findings) == 2
-    assert all(finding.layer == "attachments" for finding in findings)
+    assert all(finding.category == "attachments" for finding in findings)
     assert all(finding.check == "dangerous_attachment" for finding in findings)

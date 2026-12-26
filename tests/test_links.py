@@ -57,7 +57,7 @@ def test_check_links_reports_each_problem():
     ])
     findings = check_links(email)
     assert [finding.check for finding in findings] == ["ip_address_link", "hidden_link", "uncommon_domain_ending"]
-    assert all(finding.layer == "links" for finding in findings)
+    assert all(finding.category == "links" for finding in findings)
 
 
 def test_check_links_is_quiet_on_a_normal_link():
