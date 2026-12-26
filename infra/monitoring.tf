@@ -161,6 +161,7 @@ resource "aws_cloudwatch_metric_alarm" "no_logs" {
   evaluation_periods  = 5
   treat_missing_data  = "breaching" # no lines means no data, not 0
   alarm_actions       = [aws_sns_topic.alerts.arn]
+  ok_actions          = [aws_sns_topic.alerts.arn] # tells us when we can see again
 
   # Created after the servers and deleted before them, like the alarms above
   depends_on = [aws_autoscaling_group.app]
