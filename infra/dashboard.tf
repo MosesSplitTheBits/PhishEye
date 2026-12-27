@@ -83,9 +83,10 @@ resource "aws_cloudwatch_dashboard" "main" {
           period  = 60
           stacked = true # fills the area under the line
           yAxis   = { left = { min = 0, max = 100 } }
-          # Percent, so more traffic alone doesn't move the line. FLOOR drops the decimals
+          # Percent, so more traffic alone doesn't move the line. FLOOR drops the decimals.
+          # IF skips the minutes with no emails, so there is no division by zero
           metrics = [
-            [{ expression = "FLOOR(100 * found / scans)", label = "now: $${LAST}%", color = chart.color }],
+            [{ expression = "FLOOR(100 * IF(scans, found) / scans)", label = "now: $${LAST}%", color = chart.color }],
             ["PhishEye", "findings-${chart.category}", { id = "found", visible = false }],
             ["PhishEye", "scans", { id = "scans", visible = false }],
           ]
