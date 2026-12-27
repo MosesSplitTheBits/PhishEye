@@ -4,7 +4,8 @@ import re
 
 from phisheye.models import Finding, ParsedEmail
 
-# Brands that phishing often imitates, with the domains they really use.
+# Brands that phishing often imitates, with the domains they really use. Microsoft's list:
+# https://learn.microsoft.com/en-us/troubleshoot/azure/general/email-domains-support-agent
 BRANDS: dict[str, set[str]] = {
     "paypal": {"paypal.com"},
     "amazon": {"amazon.com", "amazon.co.uk", "amazon.de"},

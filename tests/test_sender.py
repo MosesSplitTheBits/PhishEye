@@ -49,7 +49,7 @@ def test_get_words(text, expected):
     ("Clalit-Health <info@random.fr>", 1),
     ("Clalit <info@mail.clalit.co.il>", 0),
     ("Fruit Shop <hello@pineapple.com>", 0),
-    ("Ayelet Eden <notifications@careers.upwind.io>", 0),
+    ("Dana Levi <jobs@careers.company.example>", 0),
     ("", 0),
 ])
 def test_check_sender(sender, expected_findings):
