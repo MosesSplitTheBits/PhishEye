@@ -1,8 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Is this email phishing?</h1>
-<p class="muted">PhishEye saves the sender, the subject and the result, but not the email's text.</p>
+<div class="intro">
+  <h1>Is this email phishing?</h1>
+  <p class="muted">PhishEye saves the sender, the subject and the result, but not the email's text.</p>
+</div>
 
 {% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
 
